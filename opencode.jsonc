@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Skills installed from https://github.com/Manav9495/manavportfoliio.in-rull-book
+  // (commit f91c3e2).
+  // 59 skills live in ./skills: the nine 21st-* skills, apple-design, astryx,
+  // hallmark, unslop, gravitas, hairline-adopt/create, and the seo-* family.
+  // Load any of them by mentioning @<id> in a prompt, e.g. @hallmark or @gravitas,
+  // or let OpenCode auto-discover them by description. skills-lock.json is the
+  // source project's lockfile, kept for provenance.
+  "skills": ["./skills"]
+}

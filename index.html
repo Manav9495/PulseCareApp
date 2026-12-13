@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+  <meta name="theme-color" content="#0B3D91" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PulseCare" />
+  <title>PulseCare App: Book Tests, Scans &amp; Health Packages</title>
+  <meta name="description"
+    content="The PulseCare mobile web app. Book pathology tests, radiology scans and health packages at a centre near you, track bookings and get reports on your phone." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css?v=4" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-flask" viewBox="0 0 24 24">
+        <path d="M9.5 2h5M10.5 2v6.3L4.8 18a2 2 0 0 0 1.8 3h10.8a2 2 0 0 0 1.8-3L13.5 8.3V2" />
+        <path d="M7.5 14.5h9" />
+      </symbol>
+      <symbol id="i-scan" viewBox="0 0 24 24">
+        <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+        <circle cx="12" cy="12" r="3.2" />
+        <path d="M12 5.5v2M12 16.5v2M5.5 12h2M16.5 12h2" />
+      </symbol>
+      <symbol id="i-heart-pulse" viewBox="0 0 24 24">
+        <path
+          d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 8.1 5c1.7 0 3.1.9 3.9 2.2A4.6 4.6 0 0 1 15.9 5a4.6 4.6 0 0 1 4.6 4.6c0 5.8-8.5 10.9-8.5 10.9z" />
+        <path d="M6 12h3l1.5-2.5L13 12h5" />
+      </symbol>
+      <symbol id="i-pulse" viewBox="0 0 24 24">
+        <path d="M2.5 12h4L9 5.5l4.5 13L16 12h5.5" />
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24">
+        <path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" />
+      </symbol>
+      <symbol id="i-crown" viewBox="0 0 24 24">
+        <path d="M3 8l4.2 3.8L12 5l4.8 6.8L21 8l-1.6 9.2a1.6 1.6 0 0 1-1.6 1.3H6.2a1.6 1.6 0 0 1-1.6-1.3z" />
+        <path d="M5 21.5h14" />
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="4.5" width="18" height="17" rx="2.5" />
+        <path d="M8 2.5v4M16 2.5v4M3 9.5h18" />
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <path
+          d="M21 16.9v2.6a2 2 0 0 1-2.2 2 19.4 19.4 0 0 1-8.5-3 19.2 19.2 0 0 1-5.9-5.9A19.4 19.4 0 0 1 1.5 4.2 2 2 0 0 1 3.5 2h2.6a2 2 0 0 1 2 1.7c.13.95.36 1.88.7 2.77a2 2 0 0 1-.45 2.1L7.1 10a16 16 0 0 0 5.9 5.9l1.43-1.26a2 2 0 0 1 2.1-.45c.89.34 1.82.57 2.77.7A2 2 0 0 1 21 16.9z" />
+      </symbol>
+      <symbol id="i-basket" viewBox="0 0 24 24">
+        <path d="M5.5 8h13l-1.2 10.2a2 2 0 0 1-2 1.8H8.7a2 2 0 0 1-2-1.8z" />
+        <path d="M8.5 11.5 12 3l3.5 8.5M9.5 14.5v3M12 14.5v3M14.5 14.5v3" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m21 21-4.3-4.3" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M20 6.5 9.5 17 4 11.5" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3.2 2" />
+      </symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24">
+        <path d="M12 2.8s6.2 6.8 6.2 11a6.2 6.2 0 1 1-12.4 0c0-4.2 6.2-11 6.2-11z" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M12 21.5S5 15.8 5 9.8a7 7 0 1 1 14 0c0 6-7 11.7-7 11.7z" />
+        <circle cx="12" cy="9.8" r="2.8" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path d="m6 9.5 6 6 6-6" />
+      </symbol>
+      <symbol id="i-back" viewBox="0 0 24 24">
+        <path d="M19 12H5m6-6-6 6 6 6" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15M13.5 5.5 20 12l-6.5 6.5" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1L3.2 9.4l6.1-.8z" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3 5 5.5v5.2c0 4.5 2.9 8.4 7 10.3 4.1-1.9 7-5.8 7-10.3V5.5z" />
+        <path d="m9 11.5 2.2 2.2L15.5 9" />
+      </symbol>
+      <symbol id="i-home-sample" viewBox="0 0 24 24">
+        <path d="M4 11.5 12 4l8 7.5" />
+        <path d="M6 10v10h12V10" />
+        <path d="M10 20v-5h4v5" />
+      </symbol>
+      <symbol id="i-report" viewBox="0 0 24 24">
+        <path d="M6 2.5h9L19 6.5v15H6z" />
+        <path d="M14.5 2.5v4.5H19M9 12h6M9 15.5h6" />
+      </symbol>
+      <symbol id="i-stethoscope" viewBox="0 0 24 24">
+        <path d="M5 3.2V8a4 4 0 0 0 8 0V3.2" />
+        <path d="M9 12v3.4a5.6 5.6 0 0 0 5.6 5.6H17a3.4 3.4 0 0 0 3.4-3.4v-3.4" />
+        <circle cx="20.4" cy="10.8" r="1.9" />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M6 16.5v-5.2C6 7.6 8.5 5 12 5s6 2.6 6 6.3v5.2l1.5 2.5h-15z" />
+        <path d="M10 19.5a2.2 2.2 0 0 0 4 0" />
+      </symbol>
+      <symbol id="i-headset" viewBox="0 0 24 24">
+        <path d="M4 13a8 8 0 0 1 16 0" />
+        <rect x="3" y="13" width="4" height="6" rx="1.6" />
+        <rect x="17" y="13" width="4" height="6" rx="1.6" />
+        <path d="M19 19a4 4 0 0 1-4 3h-2" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="device-frame">
+    <div class="app-shell" id="appShell">
+      <div class="home-statusbar" aria-hidden="true">
+        <span id="statusTime">9:41</span>
+        <span class="dynamic-island"></span>
+        <span class="status-icons">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true">
+            <rect x="0" y="7" width="3" height="4" rx="1" />
+            <rect x="4.5" y="5" width="3" height="6" rx="1" />
+            <rect x="9" y="2.5" width="3" height="8.5" rx="1" />
+            <rect x="13.5" y="0" width="3" height="11" rx="1" />
+          </svg>
+          <svg width="16" height="12" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" aria-hidden="true">
+            <path d="M4 9a12 12 0 0 1 16 0M7.5 12.5a8 8 0 0 1 9 0" />
+            <circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none" />
+          </svg>
+          <svg width="25" height="12" viewBox="0 0 27 12" aria-hidden="true">
+            <rect x="0.7" y="0.7" width="21" height="10.6" rx="3" fill="none" stroke="currentColor" stroke-opacity="0.4"
+              stroke-width="1.2" />
+            <rect x="2.2" y="2.2" width="15" height="7.6" rx="1.6" fill="currentColor" />
+            <path d="M24 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" fill-opacity="0.5" />
+          </svg>
+        </span>
+      </div>
+
+      <header class="app-header">
+        <button type="button" class="logo-mark" data-nav="home" aria-label="PulseCare home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 12h4L9 5.5l4.5 13L16 12h5.5" />
+          </svg>
+        </button>
+        <label class="loc-wrap">
+          <span class="loc-small">Home collection in</span>
+          <span class="loc-select">
+            <select id="homeCity" aria-label="Choose your city"></select>
+          </span>
+        </label>
+        <button type="button" class="icon-circle-btn" id="bellBtn" aria-label="Notifications">
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-bell" />
+          </svg>
+          <span class="app-bell-dot" id="bellDot" hidden></span>
+        </button>
+        <button type="button" class="icon-circle-btn" id="headerSearchBtn" aria-label="Quick test booking">
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-search" />
+          </svg>
+        </button>
+        <button type="button" class="icon-circle-btn" id="headerBasketBtn" aria-label="Open basket">
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-basket" />
+          </svg>
+          <span class="count-badge" id="basketCount" data-basket-count hidden>0</span>
+        </button>
+      </header>
+
+      <main class="app-main" id="appMain">
+
+        <!-- HOME -->
+        <section class="app-view" data-view="home">
+          <div class="hero2">
+            <svg class="hero-pulse" viewBox="0 0 340 120" aria-hidden="true"><path d="M4 64h70l14-34 26 68 16-34h206" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <div class="hero2-in">
+              <span class="hero-eyebrow">PulseCare · Pathology, radiology &amp; packages</span>
+              <h1>Book a test. <em>Understand</em> your report.</h1>
+              <p class="hero-sub">Pathology tests, scans and health packages at a centre near you — price upfront,
+                reports on your phone.</p>
+              <button type="button" class="hero-search" id="heroSearchBtn" aria-label="Quick test booking">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-pin" />
+                </svg>
+                <span class="hero-search-txt"><strong id="heroCityLabel">Bengaluru</strong><small>Test · Location ·
+                    Date</small></span>
+                <span class="hero-search-btn"><svg class="icon" aria-hidden="true">
+                    <use href="#i-search" />
+                  </svg></span>
+              </button>
+              <div class="hero-stats">
+                <div><strong>64<span class="stat-unit">+</span></strong><span>Tests &amp; scans</span></div>
+                <div><strong>12<span class="stat-unit">+</span></strong><span>Partner centres</span></div>
+                <div><strong>8<span class="stat-unit">+</span></strong><span>Cities</span></div>
+              </div>
+              <article class="specimen-slip" data-action="open-test" data-id="cbc" tabindex="0" role="button" aria-label="View Complete Blood Count">
+                <div class="slip-head"><span class="mono">PC-P-001-01</span><span class="slip-tag">Specimen</span></div>
+                <p class="slip-name">Complete Blood Count</p>
+                <div class="slip-rows"><span>Blood sample</span><span>Reports in 6 hrs</span><span>Home collection</span></div>
+                <div class="slip-foot"><span class="slip-price">₹399 <s>₹899</s></span><span class="slip-barcode" aria-hidden="true"></span><button class="mini-add" type="button" data-action="add" data-add="cbc" aria-pressed="false" aria-label="Add Complete Blood Count to basket"><svg class="icon" aria-hidden="true"><use href="#i-basket" /></svg></button></div>
+              </article>
+            </div>
+          </div>
+
+          <nav class="quick-row" aria-label="Quick actions">
+            <button type="button" class="quick-action" data-action="open-search">
+              <span class="quick-icon quick-icon-blue"><svg class="icon" aria-hidden="true">
+                  <use href="#i-bolt" />
+                </svg></span>
+              <span>Book a test</span>
+            </button>
+            <button type="button" class="quick-action" data-action="open-basket">
+              <span class="quick-icon quick-icon-aqua"><svg class="icon" aria-hidden="true">
+                  <use href="#i-basket" />
+                </svg></span>
+              <span>Basket</span>
+            </button>
+            <button type="button" class="quick-action" data-nav="bookings">
+              <span class="quick-icon quick-icon-deep"><svg class="icon" aria-hidden="true">
+                  <use href="#i-calendar" />
+                </svg></span>
+              <span>My bookings</span>
+            </button>
+            <button type="button" class="quick-action" data-action="open-callback">
+              <span class="quick-icon quick-icon-sky"><svg class="icon" aria-hidden="true">
+                  <use href="#i-headset" />
+                </svg></span>
+              <span>Support</span>
+            </button>
+          </nav>
+
+          <section class="home-sec" aria-labelledby="catTitle">
+            <div class="home-sec-head"><span class="sec-meta">38 tests · 10 families</span>
+              <h2 class="home-sec-title" id="catTitle"><span class="sec-index">01</span>Start with a category</h2>
+              <p class="home-sec-sub">Pick a category — every test shows its price and report time before you book.</p>
+            </div>
+            <div class="bento-carousel" id="bentoTrack">
+              <button type="button" class="cat-card" data-tile="tests:pathology" aria-label="Open pathology tests">
+                <img src="https://images.unsplash.com/photo-1615461066159-fea0960485d5?q=80&w=800&auto=format&fit=crop"
+                  alt="" loading="lazy" decoding="async" />
+                <span class="cat-count">38 tests</span>
+                <span class="cat-body"><span class="cat-txt"><strong>Pathology tests</strong><small>Blood, urine &amp;
+                      hormone tests</small></span><span class="cat-arrow"><svg class="icon" aria-hidden="true">
+                      <use href="#i-arrow" />
+                    </svg></span></span>
+              </button>
+              <button type="button" class="cat-card" data-tile="tests:radiology" aria-label="Open radiology tests">
+                <img src="https://images.unsplash.com/photo-1550831107-1553da8c8464?q=80&w=800&auto=format&fit=crop"
+                  alt="" loading="lazy" decoding="async" />
+                <span class="cat-count">26 tests</span>
+                <span class="cat-body"><span class="cat-txt"><strong>Radiology tests</strong><small>X-ray, MRI, CT &amp;
+                      ultrasound</small></span><span class="cat-arrow"><svg class="icon" aria-hidden="true">
+                      <use href="#i-arrow" />
+                    </svg></span></span>
+              </button>
+              <button type="button" class="cat-card" data-tile="packages" aria-label="Open health packages">
+                <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=800&auto=format&fit=crop"
+                  alt="" loading="lazy" decoding="async" />
+                <span class="cat-count">4 profiles</span>
+                <span class="cat-body"><span class="cat-txt"><strong>Health packages</strong><small>Bundled screening
+                      profiles</small></span><span class="cat-arrow"><svg class="icon" aria-hidden="true">
+                      <use href="#i-arrow" />
+                    </svg></span></span>
+              </button>
+              <button type="button" class="cat-card" data-tile="gold" aria-label="See PulseCare Gold membership">
+                <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?q=80&w=800&auto=format&fit=crop"
+                  alt="" loading="lazy" decoding="async" />
+                <span class="cat-count">₹999/year</span>
+                <span class="cat-body"><span class="cat-txt"><strong>PulseCare Gold</strong><small>Save on every
+                      booking</small></span><span class="cat-arrow"><svg class="icon" aria-hidden="true">
+                      <use href="#i-arrow" />
+                    </svg></span></span>
+              </button>
+            </div>
+            <div class="bento-dots" id="bentoDots" aria-label="Category slides"></div>
+          </section>
+
+          <section class="home-sec" aria-labelledby="popTitle">
+            <div class="home-sec-head"><span class="sec-meta">Most booked</span>
+              <h2 class="home-sec-title" id="popTitle"><span class="sec-index">02</span>Popular tests</h2>
+              <p class="home-sec-sub">Most-booked tests — tap a card for details, or add it to your basket.</p>
+            </div>
+            <div class="filter-row" role="group" aria-label="Filter popular tests">
+              <button type="button" class="filter-chip active" data-pop-filter="all">All tests</button>
+              <button type="button" class="filter-chip" data-pop-filter="pathology">Pathology</button>
+              <button type="button" class="filter-chip" data-pop-filter="radiology">Radiology</button>
+            </div>
+            <div class="hscroll" id="popularTrack" aria-live="polite"></div>
+          </section>
+
+          <section class="home-sec" aria-labelledby="pkgTitle">
+            <div class="sec-head" style="margin-top:0">
+              <h3 id="pkgTitle"><span class="sec-index">03</span>Health packages</h3>
+              <button class="sec-link" type="button" data-nav="packages">View all</button>
+            </div>
+            <div class="hscroll" id="homePackages"></div>
+          </section>
+
+          <section class="home-sec" id="upnext" aria-labelledby="upnextTitle">
+            <div class="sec-head" style="margin-top:0">
+              <h3 id="upnextTitle"><span class="sec-index">04</span>Up next</h3>
+              <button class="sec-link" type="button" data-nav="bookings">All bookings</button>
+            </div>
+            <div id="upNextWrap"></div>
+          </section>
+
+          <section class="home-sec" aria-labelledby="stepsTitle">
+            <div class="home-sec-head"><span class="sec-meta">4 steps</span>
+              <h2 class="home-sec-title" id="stepsTitle"><span class="sec-index">05</span>How PulseCare works</h2>
+              <p class="home-sec-sub">Four steps from booking to report — inside the app, end to end.</p>
+            </div>
+            <div class="steps-list">
+              <div class="step-row"><span class="step-num">01</span><span><strong>Choose your test</strong>
+                  <p>Pathology, radiology or a health package — price and report time upfront, no surprises later.</p>
+                </span></div>
+              <div class="step-row"><span class="step-num">02</span><span><strong>Book a slot</strong>
+                  <p>Pick a date and time at a centre near you. Home collection where the centre offers it.</p>
+                </span></div>
+              <div class="step-row"><span class="step-num">03</span><span><strong>Sample or scan</strong>
+                  <p>Your sample is sealed and scanned in front of you, or you attend your imaging appointment.</p>
+                </span></div>
+              <div class="step-row"><span class="step-num">04</span><span><strong>Report on your phone</strong>
+                  <p>Every value explained in plain words — sent by SMS and listed under your bookings.</p>
+                </span></div>
+            </div>
+          </section>
+
+          <section class="home-sec" aria-labelledby="storiesTitle">
+            <div class="sec-head" style="margin-top:0">
+              <h3 id="storiesTitle"><span class="sec-index">06</span>Patient stories</h3>
+            </div>
+            <div class="hscroll">
+              <article class="m-card story-mini">
+                <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg class="icon" aria-hidden="true">
+                    <use href="#i-star" />
+                  </svg><svg class="icon" aria-hidden="true">
+                    <use href="#i-star" />
+                  </svg><svg class="icon" aria-hidden="true">
+                    <use href="#i-star" />
+                  </svg><svg class="icon" aria-hidden="true">
+                    <use href="#i-star" />
+                  </svg><svg class="icon" aria-hidden="true">
+                    <use href="#i-star" />
+                  </svg></span>
+                <blockquote>The coordinator guided me through every step of the process, even explained my report on a
+                  call. My reports reached my phone the same evening.</blockquote>
+                <p class="story-who"><span class="avatar" aria-hidden="true">SN</span><span><strong>Sunita
+                      Nair</strong><br><span class="muted-sm">Bengaluru · Full-body checkup · Verified
+                      booking</span></span></p>
+              </article>
+              <article class="m-card story-mini">
+                <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg class="icon" aria-hidden="true">
+                    <use href="#i-star" />
+                  </svg><svg class="icon" aria-hidden="true">
+                    <use href="#i-star" />
+                  </svg><svg class="icon" aria-hidden="true">
+                    <use href="#i-star" />
+                  </svg><svg class="icon" aria-hidden="true">
+                    <use href="#i-star" />
+                  </svg><svg class="icon" aria-hidden="true">
+                    <use href="#i-star" />
+                  </svg></span>
+                <blockquote>The phlebotomist reached on time, samples were sealed in front of me, and I could track
+                  everything in the app. Nothing felt rushed or unclear.</blockquote>
+                <p class="story-who"><span class="avatar" aria-hidden="true">RK</span><span><strong>Rajesh
+                      Kumar</strong><br><span class="muted-sm">Delhi NCR · Lipid profile · Verified
+                      booking</span></span></p>
+              </article>
+              <article class="m-card story-mini">
+                <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg class="icon" aria-hidden="true">
+                    <use href="#i-star" />
+                  </svg><svg class="icon" aria-hidden="true">
+                    <use href="#i-star" />
+                  </svg><svg class="icon" aria-hidden="true">
+                    <use href="#i-star" />
+                  </svg><svg class="icon" aria-hidden="true">
+                    <use href="#i-star" />
+                  </svg><svg class="icon" aria-hidden="true">
+                    <use href="#i-star" />
+                  </svg></span>
+                <blockquote>I compared prices at three labs before booking. PulseCare showed the price upfront, sent
+                  reminders before my fasting window, and the report explained each value.</blockquote>
+                <p class="story-who"><span class="avatar" aria-hidden="true">AM</span><span><strong>Ananya
+                      Mehta</strong><br><span class="muted-sm">Pune · Diabetes care profile · Verified
+                      booking</span></span></p>
+              </article>
+            </div>
+          </section>
+
+          <section class="home-sec" id="goldPanel" aria-labelledby="goldTitle">
+            <div class="gold-panel">
+              <span class="eyebrow">07 — Membership</span>
+              <h2 id="goldTitle">Join PulseCare Gold membership</h2>
+              <p>Lower prices on every test, free home collection, and a yearly health summary call with a PulseCare
+                care coordinator.</p>
+              <ul class="gold-list">
+                <li><svg class="icon" aria-hidden="true">
+                    <use href="#i-check" />
+                  </svg><span>Up to 20% lower prices on pathology tests</span></li>
+                <li><svg class="icon" aria-hidden="true">
+                    <use href="#i-check" />
+                  </svg><span>Free home sample collection, always</span></li>
+                <li><svg class="icon" aria-hidden="true">
+                    <use href="#i-check" />
+                  </svg><span>One family account for up to 4 members</span></li>
+              </ul>
+              <div class="gold-prices mono">
+                <p><span>One member</span><strong>₹999/year</strong></p>
+                <p><span>Family plan</span><strong>₹1,999/year</strong></p>
+              </div>
+              <div class="gold-actions">
+                <button class="btn-primary btn-light" type="button" data-action="gold-join">Join Gold
+                  membership</button>
+                <button class="gold-link" type="button" data-nav="packages">Compare packages <svg class="icon"
+                    aria-hidden="true">
+                    <use href="#i-arrow" />
+                  </svg></button>
+              </div>
+              <div class="gold-card" aria-hidden="true">
+                <div class="gold-card-top"><span>PulseCare</span><span class="mono">GOLD</span></div>
+                <div class="gold-chip"></div>
+                <p class="gold-card-name">Member since 2026</p>
+                <p class="gold-card-num mono">Pc-Gold ···· 4242</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="home-sec" aria-labelledby="blogsTitle">
+            <div class="sec-head" style="margin-top:0">
+              <h3 id="blogsTitle"><span class="sec-index">08</span>Latest from the blog</h3><span class="sec-meta">4 stories</span>
+            </div>
+            <div class="list-stack" id="blogsWrap"></div>
+          </section>
+
+          <section class="home-sec" aria-labelledby="citiesTitle">
+            <div class="home-sec-head"><span class="sec-meta">8 cities</span>
+              <h2 class="home-sec-title" id="citiesTitle"><span class="sec-index">09</span>Tests by city</h2>
+              <p class="home-sec-sub">Tap a city to start a booking near you.</p>
+            </div>
+            <div class="list-stack" id="citiesWrap"></div>
+          </section>
+
+          <section class="home-sec" id="faq" aria-labelledby="faqTitle" style="padding-bottom:2rem">
+            <div class="home-sec-head"><span class="sec-meta">6 answers</span>
+              <h2 class="home-sec-title" id="faqTitle"><span class="sec-index">10</span>Frequently asked questions</h2>
+              <p class="home-sec-sub">Answers about booking, reports and your data.</p>
+            </div>
+            <div class="faq-cats" aria-label="FAQ categories">
+              <button type="button" class="faq-cat active" data-faq-cat="general">General</button>
+              <button type="button" class="faq-cat" data-faq-cat="booking">Booking</button>
+              <button type="button" class="faq-cat" data-faq-cat="reports">Reports</button>
+            </div>
+            <div class="faq-list" id="faqList"></div>
+            <div class="faq-help">
+              <strong>Still stuck?</strong>
+              <p>Talk to a real human on our support team, 7 AM to 10 PM.</p>
+              <button class="btn-primary btn-sm" type="button" data-action="open-callback">Request a callback</button>
+            </div>
+          </section>
+        </section>
+
+        <!-- TESTS -->
+        <section class="app-view" data-view="tests" hidden>
+          <div class="screen">
+            <span class="screen-eyebrow" style="margin-top:var(--space-5)">Catalogue</span>
+            <h1 class="screen-h1">Tests</h1>
+            <p class="screen-desc">38 pathology tests in 10 families and 26 radiology tests in 6 families — every price
+              upfront.</p>
+            <div class="seg seg-2 mt-4" role="group" aria-label="Test category">
+              <button type="button" data-action="tests-seg" data-seg="pathology" aria-pressed="true"><svg class="icon"
+                  aria-hidden="true">
+                  <use href="#i-drop" />
+                </svg>Pathology</button>
+              <button type="button" data-action="tests-seg" data-seg="radiology" aria-pressed="false"><svg class="icon"
+                  aria-hidden="true">
+                  <use href="#i-scan" />
+                </svg>Radiology</button>
+            </div>
+            <label class="search-pill mt-3">
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-search" />
+              </svg>
+              <input id="testsSearch" type="search" placeholder="Search tests — try thyroid, MRI, PC-P-004…"
+                aria-label="Search tests" autocomplete="off" />
+            </label>
+            <div id="testsResults" class="mt-4" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- FAMILY -->
+        <section class="app-view" data-view="family" hidden>
+          <div class="screen" id="familyWrap"></div>
+        </section>
+
+        <!-- TEST DETAIL -->
+        <section class="app-view" data-view="test" hidden>
+          <div class="screen view-pad-bookbar" id="testWrap"></div>
+        </section>
+
+        <!-- PACKAGES -->
+        <section class="app-view" data-view="packages" hidden>
+          <div class="screen">
+            <span class="screen-eyebrow" style="margin-top:var(--space-5)">04 — Health packages</span>
+            <h1 class="screen-h1">Health Packages</h1>
+            <p class="screen-desc">Bundled screening profiles with one home visit and a doctor summary call included.
+            </p>
+            <div class="mt-5" id="packagesWrap"></div>
+          </div>
+        </section>
+
+        <!-- CENTRES -->
+        <section class="app-view" data-view="centres" hidden>
+          <div class="screen">
+            <div class="view-topbar">
+              <button class="icon-circle-btn" type="button" data-action="back" aria-label="Go back"><svg class="icon"
+                  aria-hidden="true">
+                  <use href="#i-back" />
+                </svg></button>
+              <span class="view-title">Choose a centre</span>
+            </div>
+            <ol class="bk-steps" aria-label="Booking steps">
+              <li class="on">1 · Centre</li>
+              <li aria-hidden="true">›</li>
+              <li>2 · Date &amp; members</li>
+              <li aria-hidden="true">›</li>
+              <li>3 · Review &amp; pay</li>
+            </ol>
+            <p class="screen-desc" id="centresDesc" style="margin-top:0"></p>
+            <div class="chip-row mt-3" id="centresChips"></div>
+            <div class="stack mt-4">
+              <label class="search-pill">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-search" />
+                </svg>
+                <input id="centreSearch" type="search" placeholder="Search area or centre name"
+                  aria-label="Search centres" autocomplete="off" />
+              </label>
+              <div class="grid-2">
+                <div class="m-field">
+                  <label class="m-label" for="centreCity">City</label>
+                  <select class="m-select" id="centreCity">
+                    <option value="">All cities</option>
+                  </select>
+                </div>
+                <div class="m-field">
+                  <label class="m-label" for="centreSort">Sort</label>
+                  <select class="m-select" id="centreSort">
+                    <option value="recommended">Recommended</option>
+                    <option value="distance">Nearest first</option>
+                    <option value="rating">Highest rated</option>
+                    <option value="price">Lowest price</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <p class="mono muted-sm mt-4" id="centresCount" role="status"></p>
+            <div id="centresResults" class="mt-3"></div>
+          </div>
+        </section>
+
+        <!-- CENTRE DETAIL -->
+        <section class="app-view" data-view="centre" hidden>
+          <div class="screen" id="centreWrap"></div>
+        </section>
+
+        <!-- CHECKOUT -->
+        <section class="app-view" data-view="checkout" hidden>
+          <div class="screen" id="checkoutWrap"></div>
+        </section>
+
+        <!-- BOOKINGS -->
+        <section class="app-view" data-view="bookings" hidden>
+          <div class="screen">
+            <span class="screen-eyebrow" style="margin-top:var(--space-5)">Your visits</span>
+            <h1 class="screen-h1">My Bookings</h1>
+            <p class="screen-desc">Every confirmed booking with its booking ID, centre and payment status.</p>
+            <div class="mt-4" id="bookingsWrap"></div>
+          </div>
+        </section>
+
+        <!-- BOOKING DETAIL -->
+        <section class="app-view" data-view="booking-detail" hidden>
+          <div class="screen" id="bookingDetailWrap"></div>
+        </section>
+
+        <!-- PROFILE -->
+        <section class="app-view" data-view="profile" hidden>
+          <div class="screen" id="profileWrap"></div>
+        </section>
+      </main>
+
+      <!-- Detail book bar (shown on test detail, worknest pattern) -->
+      <div class="detail-bookbar" id="detailBookbar" hidden>
+        <span class="bookbar-price" id="bookbarPrice"></span>
+        <span id="bookbarAdd"></span>
+        <button class="btn-primary btn-sm" type="button" id="bookbarBook" data-action="book-test">Book now</button>
+      </div>
+
+      <nav class="app-tabbar" aria-label="Primary">
+        <button class="app-tab active" type="button" data-nav="home" aria-current="page">
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-home-sample" />
+          </svg><span>Home</span>
+        </button>
+        <button class="app-tab" type="button" data-nav="tests">
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-flask" />
+          </svg><span>Tests</span>
+        </button>
+        <button class="app-tab" type="button" data-nav="packages">
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-heart-pulse" />
+          </svg><span>Packages</span>
+        </button>
+        <button class="app-tab" type="button" data-nav="bookings">
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-calendar" />
+          </svg><span>Bookings</span>
+        </button>
+        <button class="app-tab" type="button" data-nav="profile">
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-user" />
+          </svg><span>Profile</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Quick booking search sheet -->
+  <div class="modal-backdrop" id="searchModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+      <button class="modal-close" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true">
+          <use href="#i-x" />
+        </svg></button>
+      <h3 id="searchTitle">Quick Test Booking</h3>
+      <p class="modal-sub">Pick a test, tell us where and when — we will list every centre that offers it.</p>
+      <form id="searchForm" novalidate>
+        <div class="seg" role="group" aria-label="Booking category">
+          <button type="button" class="search-cat is-active" data-search-cat="pathology" aria-pressed="true"><svg
+              class="icon" aria-hidden="true">
+              <use href="#i-drop" />
+            </svg>Pathology</button>
+          <button type="button" class="search-cat" data-search-cat="radiology" aria-pressed="false"><svg class="icon"
+              aria-hidden="true">
+              <use href="#i-scan" />
+            </svg>Radiology</button>
+          <button type="button" class="search-cat" data-search-cat="packages" aria-pressed="false"><svg class="icon"
+              aria-hidden="true">
+              <use href="#i-heart-pulse" />
+            </svg>Package</button>
+        </div>
+        <label>Select test
+          <select id="searchTestSel" aria-label="Select test"></select>
+        </label>
+        <label>Preferred location
+          <input id="searchLoc" type="text" placeholder="City or PIN code" autocomplete="address-level2"
+            list="cityList" />
+          <datalist id="cityList"></datalist>
+        </label>
+        <label>Mobile number
+          <input id="searchPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98XXX XXXXX" />
+        </label>
+        <div class="grid-2">
+          <label>Date
+            <input id="searchDate" type="date" />
+          </label>
+          <label>Time slot
+            <select id="searchSlot" aria-label="Time slot"></select>
+          </label>
+        </div>
+        <p class="search-summary" id="searchSummary" aria-live="polite"></p>
+        <p class="form-error" id="searchError" role="alert"></p>
+        <button class="btn-primary btn-block" type="submit">Check availability &amp; book</button>
+        <p class="sheet-note">Free reschedule up to 2 hrs before your slot.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Basket sheet -->
+  <div class="modal-backdrop" id="basketModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="basketTitle">
+      <button class="modal-close" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true">
+          <use href="#i-x" />
+        </svg></button>
+      <h3 id="basketTitle">Your basket</h3>
+      <p class="modal-sub">Tests and packages you have picked — book them together at one centre.</p>
+      <div id="basketItems"></div>
+      <p class="basket-empty" id="basketEmpty">Your basket is empty. Add a test or package to book it here.</p>
+      <div id="basketFoot" hidden>
+        <div class="basket-total-row"><span>Total</span><strong class="mono" id="basketTotal">₹0</strong></div>
+        <p class="basket-save mono" id="basketSave"></p>
+        <button class="btn-primary btn-block mt-3" type="button" data-action="basket-checkout">Choose a centre &amp;
+          book</button>
+        <p class="sheet-note">Pay online at checkout, or pay at your centre visit.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Callback modal -->
+  <div class="modal-backdrop" id="callbackModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="callbackTitle">
+      <button class="modal-close" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true">
+          <use href="#i-x" />
+        </svg></button>
+      <div id="callbackFormWrap">
+        <h3 id="callbackTitle">Get a callback</h3>
+        <p class="modal-sub">Tell us where to reach you. We usually call back within 30 minutes in opening hours (7 AM –
+          10 PM).</p>
+        <form id="callbackForm" novalidate>
+          <label>Full name<input id="cbName" type="text" placeholder="e.g. Priya Sharma" autocomplete="name" /></label>
+          <label>Phone number<input id="cbPhone" type="tel" placeholder="10-digit mobile number" autocomplete="tel"
+              inputmode="tel" /></label>
+          <label>I’m interested in
+            <select id="cbInterest">
+              <option>Pathology test</option>
+              <option>Radiology test</option>
+              <option>Health package</option>
+              <option>PulseCare Gold</option>
+              <option>Partnering with PulseCare</option>
+            </select>
+          </label>
+          <p class="form-error" id="cbError" role="alert"></p>
+          <button class="btn-primary btn-block" type="submit">Request callback</button>
+        </form>
+      </div>
+      <div id="callbackSuccess" hidden>
+        <span class="success-icon" aria-hidden="true"><svg class="icon" style="width:26px;height:26px">
+            <use href="#i-check" />
+          </svg></span>
+        <h3>You are on the list</h3>
+        <p class="modal-sub" id="callbackSuccessText">Thanks, we will call you shortly.</p>
+        <button class="btn-primary btn-block" type="button" data-close>Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel booking modal -->
+  <div class="modal-backdrop" id="cancelModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cancelTitle">
+      <button class="modal-close" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true">
+          <use href="#i-x" />
+        </svg></button>
+      <span class="cancel-ic" aria-hidden="true"><svg class="icon">
+          <use href="#i-calendar" />
+        </svg></span>
+      <h3 id="cancelTitle">Cancel this booking?</h3>
+      <p class="modal-sub">It will be marked cancelled and will not be processed at the centre. No amount will be due.
+      </p>
+      <div id="cancelSummary"></div>
+      <div class="cancel-actions">
+        <button type="button" class="btn-ghost btn-block" id="cancelKeepBtn">Keep booking</button>
+        <button type="button" class="btn-primary btn-danger btn-block" id="cancelConfirmBtn">Yes, cancel
+          booking</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blog reader modal -->
+  <div class="modal-backdrop" id="blogModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="blogTitle">
+      <button class="modal-close" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true">
+          <use href="#i-x" />
+        </svg></button>
+      <img class="blog-hero-img" id="blogImg" src="" alt="" data-slot="blog-image" />
+      <div class="blog-meta" id="blogMeta"></div>
+      <h3 id="blogTitle" style="padding-right:0"></h3>
+      <div class="blog-body mt-3" id="blogBody"></div>
+      <button class="btn-primary btn-block mt-5" type="button" id="blogRelatedBtn">View related tests</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/centres.js"></script>
+  <script src="js/app.js?v=4"></script>
+</body>
+
+</html>

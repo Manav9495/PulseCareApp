@@ -1,0 +1,17 @@
+{
+  "name": "PulseCare: Tests, Scans & Health Packages",
+  "short_name": "PulseCare",
+  "description": "Book pathology tests, radiology scans and health packages at a centre near you. Track bookings and get reports on your phone.",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E8F6FF",
+  "theme_color": "#0B3D91",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
