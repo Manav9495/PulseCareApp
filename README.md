@@ -1,5 +1,7 @@
 # PulseCare App (Web / PWA)
 
+> **Property of [manavportfolio.in](https://manavportfolio.in)** · Designed and built by Manav Tyagi.
+
 ![PulseCare app home screen](screenshots/app.png)
 
 ![Quick Test Booking search sheet](screenshots/app-search.png)
