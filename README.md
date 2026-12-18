@@ -2,6 +2,8 @@
 
 > **Property of [manavportfolio.in](https://manavportfolio.in)** · Designed and built by Manav Tyagi.
 
+> **Skills:** managed from the central book `manavportfoliio.in-rull-book` — the source of truth for every skill. Don't edit `skills/` here; update the book and run `node scripts/sync-skills.mjs --apply`.
+
 ![PulseCare app home screen](screenshots/app.png)
 
 ![Quick Test Booking search sheet](screenshots/app-search.png)
