@@ -53,13 +53,15 @@ Bottom bar is a flat ruled bar with a top accent segment over the active tab and
 | `js/app.js` | Router (`showView` + nav stack), renderers, basket, search sheet, booking flow, payments, auth, blog/FAQ/cities |
 | `manifest.webmanifest` / `sw.js` / `icons/` | Installability: standalone display, app-shell offline cache, home-screen icons |
 | `screenshots/` | README screenshots (home, search sheet, test detail, centres) |
-| `skills/` + `opencode.jsonc` | Installed rule-book skills (59) from manavportfoliio.in-rull-book, registered for OpenCode |
+| `skills/` | Installed rule-book skills (59) from manavportfoliio.in-rull-book |
 
 Demo only: prices, people, centres and phone numbers are placeholders; no real payments or accounts leave the browser.
 
 ## Skills
 
-59 OpenCode skills are installed in `./skills/` (registered in `opencode.jsonc` via `"skills": ["./skills"]`), copied from [Manav9495/manavportfoliio.in-rull-book](https://github.com/Manav9495/manavportfoliio.in-rull-book) (commit `f91c3e2`): the nine `21st-*` skills, `apple-design`, `astryx`, `hallmark`, `unslop`, `gravitas`, `hairline-adopt/create`, and the `seo-*` family (`skills-lock.json` kept for provenance). Load any by mentioning `@<id>` in a prompt (e.g. `@hallmark redesign`, `@gravitas`) or let OpenCode auto-discover them by description. To refresh, re-copy `skills/` from that repo after `git pull` there.
+59 skills are installed in `./skills/`, copied from [Manav9495/manavportfoliio.in-rull-book](https://github.com/Manav9495/manavportfoliio.in-rull-book) (commit `f91c3e2`): the nine `21st-*` skills, `apple-design`, `astryx`, `hallmark`, `unslop`, `gravitas`, `hairline-adopt/create`, and the `seo-*` family (`skills-lock.json` kept for provenance). Load any by mentioning `@<id>` in a prompt (e.g. `@hallmark redesign`, `@gravitas`). To refresh, re-copy `skills/` from that repo after `git pull` there.
+
+New skills and updates are added to `skills/` first, then synced into the main rule book, [manavportfoliio.in-rull-book](https://github.com/Manav9495/manavportfoliio.in-rull-book).
 
 ## Going native later
 
