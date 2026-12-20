@@ -1,3 +1,4 @@
+/* MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. */
 /* PulseCare app service worker: app-shell caching so the web app installs
    and opens offline. Same-origin requests are network-first with cache
    fallback, so CSS/JS fixes apply on the next load. */

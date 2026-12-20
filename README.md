@@ -1,3 +1,4 @@
+<!-- MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. -->
 # PulseCare App (Web / PWA)
 
 > **Property of [manavportfolio.in](https://manavportfolio.in)** · Designed and built by Manav Tyagi.
@@ -73,3 +74,20 @@ This codebase is the fastest path to true iOS/Android store apps:
 2. **React Native / Flutter (full rewrite):** rebuild the same screens natively for the best performance and platform features, reusing the design system and (future) backend API.
 
 Either way, a real backend (auth, payments, bookings API) would replace the current `localStorage` demo storage before production.
+
+## Licences
+
+This repository is governed by the licence in the root [`LICENSE`](LICENSE) file
+(PolyForm Noncommercial). The other licence texts are kept in the [`licences/`](licences)
+directory for reference and apply only to the asset types listed for them — they do
+not all govern the same files at the same time.
+
+| Licence | Applies to | Text file |
+| --- | --- | --- |
+| ManavPortfolio Proprietary | UI/UX case studies · Product design concepts · Design systems | [licences/LICENSE-ManavPortfolio-Proprietary.txt](licences/LICENSE-ManavPortfolio-Proprietary.txt) |
+| PolyForm Noncommercial | Personal websites · React applications | [licences/LICENSE-PolyForm-Noncommercial-1.0.0.txt](licences/LICENSE-PolyForm-Noncommercial-1.0.0.txt) |
+| CC BY-NC 4.0 | AI Agent Skills · Prompt collections | [licences/LICENSE-CC-BY-NC-4.0.txt](licences/LICENSE-CC-BY-NC-4.0.txt) |
+| CC BY-NC-ND 4.0 | Original illustrations | [licences/LICENSE-CC-BY-NC-ND-4.0.txt](licences/LICENSE-CC-BY-NC-ND-4.0.txt) |
+
+For licensing or collaboration enquiries, write to
+[contact@manavportfolio.in](mailto:contact@manavportfolio.in).

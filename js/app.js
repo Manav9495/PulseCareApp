@@ -1,3 +1,4 @@
+/* MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. */
 /* PulseCare mobile web app (PWA) — same shell pattern as worknest-app:
    static views in index.html toggled by showView(), floating pill tab bar,
    bottom-sheet modals, device frame on desktop / full-screen on phones.
